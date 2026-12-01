@@ -1,6 +1,6 @@
 # Ejercicios Guiados – Programación II
 
-12 ejercicios en Java (3 por cada documento). En todos, las clases del problema **no imprimen**: retornan valores o `String`, y solo `Main` imprime.
+15 ejercicios en Java (3 por cada documento). En todos, las clases del problema **no imprimen**: retornan valores o `String`, y solo `Main` imprime.
 
 | Carpeta | Ejercicio | Conceptos |
 |---|---|---|
@@ -16,6 +16,9 @@
 | `RelacionesColecciones/Ej1_GestionVehiculos` | Gestión de vehículos | Herencia + asociación + ArrayList |
 | `RelacionesColecciones/Ej2_CatalogoProductos` | Catálogo de productos | Agregación + ArrayList |
 | `RelacionesColecciones/Ej3_SistemaCursos` | Sistema de cursos | Composición + ArrayList |
+| `11_Excepciones/CompraSegura` | Compra segura con saldo insuficiente (Negocios Digitales) | Excepciones personalizadas, try-catch-finally |
+| `11_Excepciones/SprintTareas` | Sprint con límite de tareas (Software) | Excepciones personalizadas, throw/throws |
+| `11_Excepciones/LecturasRango` | Lecturas fuera de rango (Automatización) | Excepciones personalizadas, estado consistente |
 
 Cada ejercicio incluye también el **desafío adicional** del documento cuando lo tiene.
 
