@@ -1,74 +1,66 @@
 package comprasegura;
 
+import java.util.Scanner;
+
 public class Main {
+
+    private static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
         ProcesadorCompra procesador = new ProcesadorCompra();
+        Cliente cliente = null;
 
-        // Prueba 1: saldo 100 y compra 40 -> éxito, saldo 60
-        System.out.println("=== Prueba 1: compra exitosa ===");
-        try {
-            Cliente cliente = new Cliente("Ana", 100);
-            Compra compra = new Compra("C-01", 40);
-            System.out.println(procesador.procesar(cliente, compra));
-        } catch (SaldoInsuficienteException e) {
-            System.out.println("No se pudo procesar: " + e.getMessage());
-        } catch (MontoInvalidoException e) {
-            System.out.println("Monto inválido: " + e.getMessage());
-        } catch (IllegalArgumentException e) {
-            System.out.println("Dato inválido: " + e.getMessage());
-        } finally {
-            System.out.println("Fin de la prueba de compra\n");
-        }
+        System.out.println("=== COMPRA SEGURA ===");
 
-        // Prueba 2: saldo 50 y compra 80 -> SaldoInsuficienteException
-        System.out.println("=== Prueba 2: saldo insuficiente ===");
-        Cliente luis = null;
-        try {
-            luis = new Cliente("Luis", 50);
-            Compra compra = new Compra("C-02", 80);
-            System.out.println(procesador.procesar(luis, compra));
-        } catch (SaldoInsuficienteException e) {
-            System.out.println("No se pudo procesar: " + e.getMessage());
-        } catch (MontoInvalidoException e) {
-            System.out.println("Monto inválido: " + e.getMessage());
-        } catch (IllegalArgumentException e) {
-            System.out.println("Dato inválido: " + e.getMessage());
-        } finally {
-            if (luis != null) {
-                System.out.println("Saldo de Luis sin cambios: $" + luis.getSaldo());
+        // Registrar al cliente (se repite si el saldo es inválido)
+        while (cliente == null) {
+            try {
+                System.out.print("Nombre del cliente: ");
+                String nombre = sc.nextLine();
+                double saldo = leerDouble("Saldo inicial: ");
+                cliente = new Cliente(nombre, saldo);
+                System.out.println("Cliente registrado: " + cliente.getNombre()
+                        + " con saldo $" + String.format("%.2f", cliente.getSaldo()));
+            } catch (IllegalArgumentException e) {
+                System.out.println("Dato inválido: " + e.getMessage() + ". Intenta de nuevo.");
             }
-            System.out.println("Fin de la prueba de compra\n");
         }
 
-        // Prueba 3: cliente con saldo -10 -> IllegalArgumentException
-        System.out.println("=== Prueba 3: saldo negativo ===");
-        try {
-            Cliente cliente = new Cliente("Pedro", -10);
-            System.out.println(procesador.procesar(cliente, new Compra("C-03", 5)));
-        } catch (SaldoInsuficienteException e) {
-            System.out.println("No se pudo procesar: " + e.getMessage());
-        } catch (MontoInvalidoException e) {
-            System.out.println("Monto inválido: " + e.getMessage());
-        } catch (IllegalArgumentException e) {
-            System.out.println("Dato inválido: " + e.getMessage());
-        } finally {
-            System.out.println("Fin de la prueba de compra\n");
+        // Procesar compras hasta que el usuario decida salir
+        String continuar = "s";
+        while (continuar.equalsIgnoreCase("s")) {
+            System.out.println();
+            try {
+                System.out.print("Código de la compra: ");
+                String codigo = sc.nextLine();
+                double total = leerDouble("Total de la compra: ");
+                Compra compra = new Compra(codigo, total);
+                System.out.println(procesador.procesar(cliente, compra));
+            } catch (SaldoInsuficienteException e) {
+                System.out.println("No se pudo procesar: " + e.getMessage());
+            } catch (MontoInvalidoException e) {
+                System.out.println("Monto inválido: " + e.getMessage());
+            } finally {
+                System.out.println("Saldo actual: $" + String.format("%.2f", cliente.getSaldo()));
+                System.out.println("Fin de la prueba de compra");
+            }
+            System.out.print("\n¿Desea registrar otra compra? (s/n): ");
+            continuar = sc.nextLine().trim();
         }
 
-        // Prueba 4 (desafío): compra con total 0 -> MontoInvalidoException
-        System.out.println("=== Prueba 4: monto inválido (desafío) ===");
-        try {
-            Cliente cliente = new Cliente("Sofía", 200);
-            System.out.println(procesador.procesar(cliente, new Compra("C-04", 0)));
-        } catch (SaldoInsuficienteException e) {
-            System.out.println("No se pudo procesar: " + e.getMessage());
-        } catch (MontoInvalidoException e) {
-            System.out.println("Monto inválido: " + e.getMessage());
-        } catch (IllegalArgumentException e) {
-            System.out.println("Dato inválido: " + e.getMessage());
-        } finally {
-            System.out.println("Fin de la prueba de compra");
+        System.out.println("Programa finalizado.");
+    }
+
+    /** Pide un número hasta que el usuario escriba uno válido. */
+    private static double leerDouble(String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            String texto = sc.nextLine().trim().replace(",", ".");
+            try {
+                return Double.parseDouble(texto);
+            } catch (NumberFormatException e) {
+                System.out.println("Error: '" + texto + "' no es un número válido.");
+            }
         }
     }
 }
