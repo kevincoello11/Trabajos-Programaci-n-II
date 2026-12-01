@@ -21,3 +21,6 @@ https://github.com/kevincoello11/CuponDescuento
 Ejercicio del carro
 https://github.com/kevincoello11/ProyCarro
 https://github.com/kevincoello11/ProyCarro2
+
+Ejercicios guiados (Arreglos, ArrayList, Herencia, Relaciones y Colecciones)
+[EjerciciosGuiados](EjerciciosGuiados/)
