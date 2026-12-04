@@ -1,7 +1,5 @@
 # Ejercicios Guiados – Programación II
 
-18 ejercicios en Java (3 por cada documento). En todos, las clases del problema **no imprimen**: retornan valores o `String`, y solo `Main` imprime.
-
 | Carpeta | Ejercicio | Conceptos |
 |---|---|---|
 | `01_Arreglos/CatalogoDigital` | Análisis de un catálogo digital (Negocios Digitales) | Arreglo de objetos + asociación |
