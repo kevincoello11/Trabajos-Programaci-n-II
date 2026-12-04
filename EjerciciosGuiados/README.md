@@ -23,14 +23,4 @@
 
 Cada ejercicio incluye también el **desafío adicional** del documento cuando lo tiene.
 
-## Cómo ejecutar
 
-Cada carpeta tiene su código en `src/<paquete>/`. Por ejemplo:
-
-```bash
-cd 01_Arreglos/CatalogoDigital
-javac -encoding UTF-8 -d out src/catalogodigital/*.java
-java -cp out catalogodigital.Main
-```
-
-También se pueden abrir en NetBeans/IntelliJ creando un proyecto y copiando la carpeta del paquete dentro de `src`.
